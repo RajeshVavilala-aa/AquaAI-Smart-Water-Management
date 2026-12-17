@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AquaAI – Citizen Water Issue Reporting.">
+  <title>Citizen Reports | AquaAI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A7%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+<header class="topbar">
+  <button class="icon-button" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+  <a href="index.html" class="logo" aria-label="AquaAI home"><span class="logo-mark"><i class="fa-solid fa-droplet"></i></span><span>Aqua<b>AI</b></span></a>
+  <button class="icon-button search-toggle" id="searchToggle" aria-label="Search locality" style="display:none"><i class="fa-solid fa-magnifying-glass"></i></button>
+  <form class="topbar-search" id="searchForm" role="search"><i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" id="localitySearch" list="localityOptions" placeholder="Search locality, e.g. Uppal" aria-label="Search locality"><datalist id="localityOptions"></datalist></form>
+  <div class="topbar-actions">
+    <button class="icon-button" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    <div class="dropdown-wrap">
+      <button class="icon-button" data-dropdown="notifMenu" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge-dot" id="notifBadge">3</span></button>
+      <div class="dropdown" id="notifMenu">
+        <div class="dropdown-head">Notifications <button id="markAllRead">Mark all read</button></div>
+        <div class="dropdown-item unread"><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i><div>Quthbullapur flagged high stress<small>2 hours ago</small></div></div>
+        <div class="dropdown-item unread"><i class="fa-solid fa-cloud-rain" style="color:var(--secondary)"></i><div>Rainfall below normal this month<small>Yesterday</small></div></div>
+        <div class="dropdown-item unread"><i class="fa-solid fa-clipboard-check" style="color:var(--success)"></i><div>Random Forest ML API active<small>Today</small></div></div>
+      </div>
+    </div>
+    <div class="dropdown-wrap">
+      <button class="profile-button" data-dropdown="profileMenu" aria-label="User profile"><span class="avatar">AQ</span><span class="profile-name">Planner</span><i class="fa-solid fa-chevron-down" style="font-size:.7rem"></i></button>
+      <div class="dropdown" id="profileMenu" style="width:200px">
+        <a class="dropdown-link" href="dashboard.html#settings"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a class="dropdown-link" href="reports.html"><i class="fa-solid fa-clipboard-list"></i> Citizen reports</a>
+        <a class="dropdown-link" href="index.html"><i class="fa-solid fa-house"></i> Back to home</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="dashboard-container">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i>Overview</a>
+    <a href="monitoring.html"><i class="fa-solid fa-satellite-dish"></i>Water Monitoring</a>
+    <a href="monitoring.html#map"><i class="fa-solid fa-map-location-dot"></i>Hyderabad Map</a>
+    <a href="prediction.html"><i class="fa-solid fa-brain"></i>AI Predictions</a>
+    <a href="solutions.html"><i class="fa-solid fa-lightbulb"></i>Smart Solutions</a>
+    <a href="calculator.html"><i class="fa-solid fa-calculator"></i>Water Calculator</a>
+    <a href="reports.html"><i class="fa-solid fa-clipboard-list"></i>Citizen Reports</a>
+    <a href="about.html"><i class="fa-solid fa-circle-info"></i>About &amp; ML Stack</a>
+    <a href="dashboard.html#settings"><i class="fa-solid fa-gear"></i>Settings</a>
+    <div class="sidebar-note"><i class="fa-solid fa-server"></i> Connected to live AquaAI REST API &amp; Random Forest ML engine.</div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+  <main class="main-content">
+    <div class="page-header">
+      <div><h1>Citizen Water Reports</h1><p>Log leaks, supply drops, or borewell stress directly to the persistent server queue.</p></div>
+      <span class="demo-badge live"><i class="fa-solid fa-database"></i> Persistent Server Storage</span>
+    </div>
+    <div class="two-col">
+      <form class="form-card" id="reportForm" novalidate>
+        <div class="notice hidden" id="successMessage" style="border-color:var(--success);background:rgba(34,160,107,.12)"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i><span>Report saved on the server and added to the tracking feed.</span></div>
+        <div class="form-group"><label for="repName">Citizen name</label><input type="text" id="repName" autocomplete="name" placeholder="Your name"><div class="field-error">Enter your name (at least 2 characters).</div></div>
+        <div class="form-group"><label for="repLocality">Locality</label><select id="repLocality"></select><div class="field-error">Choose a locality.</div></div>
+        <div class="form-group"><label for="repCategory">Problem category</label><select id="repCategory"><option value="">Select category</option><option>No water supply</option><option>Low water pressure</option><option>Borewell drying</option><option>Pipeline leakage</option><option>Water contamination</option></select><div class="field-error">Choose a category.</div></div>
+        <div class="form-group"><label for="repDescription">Problem description</label><textarea id="repDescription" placeholder="What is happening, since when, and how many homes are affected?"></textarea><div class="field-error">Describe the problem in at least 15 characters.</div></div>
+        <div class="form-group"><label for="repImage">Photo (optional)</label><input type="file" id="repImage" accept="image/*"><div class="hint">Maximum 300 KB.</div><div class="field-error">Choose an image file.</div></div>
+        <div id="imagePreview"></div>
+        <button class="primary-button" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit report</button>
+      </form>
+      <div class="card">
+        <div class="page-header" style="margin-bottom:.8rem"><h3>Submitted reports (<span id="reportCount">0</span>)</h3>
+          <div class="flex"><select class="filter-input" id="reportFilter" aria-label="Filter by category" style="width:auto"><option value="all">All categories</option><option>No water supply</option><option>Low water pressure</option><option>Borewell drying</option><option>Pipeline leakage</option><option>Water contamination</option></select><button class="secondary-button small" id="clearReports" type="button">Clear all</button></div></div>
+        <div id="reportList"><div class="empty-state">Loading reports...</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/main.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

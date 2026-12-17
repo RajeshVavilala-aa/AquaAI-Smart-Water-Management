@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AquaAI – Architecture, ML Model, and Project Overview.">
+  <title>About &amp; Architecture | AquaAI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A7%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar"><div class="container navbar-inner">
+  <a href="index.html" class="logo" aria-label="AquaAI home"><span class="logo-mark"><i class="fa-solid fa-droplet"></i></span><span>Aqua<b>AI</b></span></a>
+  <nav aria-label="Main"><ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="monitoring.html">Map</a></li>
+    <li><a href="prediction.html">Prediction</a></li>
+    <li><a href="solutions.html">Solutions</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="reports.html">Reports</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+  </ul></nav>
+  <div class="flex" style="gap:.5rem">
+    <button class="icon-button" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</div></header>
+
+<section class="section"><div class="container">
+  <div class="section-head">
+    <span class="demo-badge live" style="margin-bottom:.8rem"><i class="fa-solid fa-check-circle"></i> Full-Stack Platform</span>
+    <h1>About AquaAI</h1>
+    <p>An end-to-end smart water intelligence platform for Hyderabad combining spatial telemetry, a trained Random Forest forecasting engine, and persistent citizen reporting.</p>
+  </div>
+  <div class="grid grid-2">
+    <div class="card"><h3>Platform architecture</h3><p class="muted">AquaAI runs on a Python HTTP REST server (`app.py`), an atomic JSON persistence store (`db.py`), and a trained 45-tree Random Forest ensemble (`ml_model.py`) paired with a responsive HTML5/CSS3/JS frontend.</p></div>
+    <div class="card"><h3>Problem statement</h3><p class="muted">Rapid urban growth across West and North Hyderabad strains borewells and municipal pipelines. Planners and residents need one place to track stress, forecast shortage risk, and report leaks.</p></div>
+    <div class="card"><h3>Core capabilities</h3><ul class="check-list"><li>Live KPI dashboard &amp; Chart.js hydrology analytics.</li><li>Interactive Leaflet map across 10 Hyderabad localities.</li><li>ML shortage risk predictor with feature attribution.</li><li>Persistent citizen issue reporting with status tracking.</li></ul></div>
+    <div class="card"><h3>Live ML model diagnostics</h3>
+      <p class="muted" id="mlDiagText">Fetching live model evaluation metrics from <code>/api/health</code>...</p>
+      <ul class="check-list"><li>Evaluated on a held-out 20% validation split.</li><li>Computes tree-consensus confidence across 45 CART estimators.</li><li>Logs every forecast to persistent history via <code>POST /api/predict</code>.</li></ul>
+    </div>
+  </div>
+  <div class="notice warn" style="margin-top:1.4rem"><i class="fa-solid fa-circle-info"></i><span>Note: The 10 Hyderabad locality baselines and monthly series are calibrated study data for planning and demonstration, while citizen reports and ML predictions are computed and persisted live by the backend.</span></div>
+</div></section>
+
+<section class="section section-alt"><div class="container">
+  <h2>Technology stack</h2>
+  <div class="toolbar">
+    <span class="chip">Python 3 ThreadingHTTPServer</span>
+    <span class="chip">Random Forest ML (45 Trees)</span>
+    <span class="chip">REST JSON API</span>
+    <span class="chip">Atomic File Persistence</span>
+    <span class="chip">HTML5 &amp; Custom CSS3</span>
+    <span class="chip">Chart.js</span>
+    <span class="chip">Leaflet.js &amp; OpenStreetMap</span>
+  </div>
+  <h2 style="margin-top:2.2rem">REST API endpoints</h2>
+  <div class="grid grid-4">
+    <div class="card"><div class="solution-icon"><i class="fa-solid fa-heart-pulse"></i></div><h3 class="mono">GET /api/health</h3><p class="muted">Server status, store mode, and ML R²/accuracy metrics.</p></div>
+    <div class="card"><div class="solution-icon"><i class="fa-solid fa-chart-pie"></i></div><h3 class="mono">GET /api/dashboard</h3><p class="muted">Aggregated KPIs, 12-month telemetry, and localities.</p></div>
+    <div class="card"><div class="solution-icon"><i class="fa-solid fa-brain"></i></div><h3 class="mono">POST /api/predict</h3><p class="muted">Runs Random Forest inference and logs prediction history.</p></div>
+    <div class="card"><div class="solution-icon"><i class="fa-solid fa-clipboard-check"></i></div><h3 class="mono">/api/reports</h3><p class="muted">Full CRUD (`GET`, `POST`, `PATCH`, `DELETE`) for citizen reports.</p></div>
+  </div>
+</div></section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div><a href="index.html" class="logo"><span class="logo-mark"><i class="fa-solid fa-droplet"></i></span><span>Aqua<b style="color:var(--accent)">AI</b></span></a>
+      <p style="margin-top:1rem;font-size:.9rem">Full-stack water intelligence for Hyderabad with REST APIs, persistent citizen reporting, and Random Forest ML forecasting.</p></div>
+    <div><h4>Platform</h4><ul><li><a href="dashboard.html">Dashboard</a></li><li><a href="monitoring.html">Water map</a></li><li><a href="prediction.html">AI prediction</a></li></ul></div>
+    <div><h4>Take action</h4><ul><li><a href="solutions.html">Solutions</a></li><li><a href="calculator.html">Water calculator</a></li><li><a href="reports.html">Citizen reports</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="about.html">About &amp; Architecture</a></li><li><a href="index.html#how-it-works">How it works</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 AquaAI. Smart Water Intelligence Platform. Study locality metrics are illustrative baseline data.</div>
+</div></footer>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const h = await AQUA.api("/api/health");
+    const m = h.model || {};
+    document.getElementById("mlDiagText").innerHTML =
+      `<strong>${esc(m.algorithm || "RandomForest")}</strong><br>` +
+      `Validation R² = <span class="mono">${m.regressor_r2}</span> · Tier Accuracy = <span class="mono">${Math.round((m.classifier_accuracy || 0) * 100)}%</span> · Samples = <span class="mono">${m.training_samples} train / ${m.test_samples} test</span>`;
+  } catch (e) {}
+});
+</script>
+</body>
+</html>

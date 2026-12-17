@@ -1,0 +1,174 @@
+{
+  "localities": [
+    {
+      "id": 1,
+      "name": "Gachibowli",
+      "lat": 17.4401,
+      "lng": 78.3489,
+      "risk": "moderate",
+      "gw": 28.4,
+      "zone": "IT Corridor",
+      "demand_mld": 142.0,
+      "supply_mld": 128.0,
+      "solution": "Community rainwater harvesting for apartment clusters."
+    },
+    {
+      "id": 2,
+      "name": "Madhapur",
+      "lat": 17.4486,
+      "lng": 78.3908,
+      "risk": "high",
+      "gw": 34.1,
+      "zone": "West Core",
+      "demand_mld": 168.0,
+      "supply_mld": 132.0,
+      "solution": "Groundwater recharge pits and tanker-demand scheduling."
+    },
+    {
+      "id": 3,
+      "name": "Kondapur",
+      "lat": 17.46,
+      "lng": 78.364,
+      "risk": "moderate",
+      "gw": 30.2,
+      "zone": "West Growth",
+      "demand_mld": 136.0,
+      "supply_mld": 124.0,
+      "solution": "Greywater recycling in large residential complexes."
+    },
+    {
+      "id": 4,
+      "name": "Narsingi",
+      "lat": 17.392,
+      "lng": 78.357,
+      "risk": "low",
+      "gw": 21.3,
+      "zone": "Outer West",
+      "demand_mld": 78.0,
+      "supply_mld": 86.0,
+      "solution": "Maintain recharge structures and monitor borewell use."
+    },
+    {
+      "id": 5,
+      "name": "Quthbullapur",
+      "lat": 17.503,
+      "lng": 78.448,
+      "risk": "high",
+      "gw": 36.8,
+      "zone": "North Industrial",
+      "demand_mld": 158.0,
+      "supply_mld": 121.0,
+      "solution": "Pipeline leak audits and lake-bed recharge restoration."
+    },
+    {
+      "id": 6,
+      "name": "Malkajgiri",
+      "lat": 17.45,
+      "lng": 78.526,
+      "risk": "moderate",
+      "gw": 27.9,
+      "zone": "North-East",
+      "demand_mld": 124.0,
+      "supply_mld": 118.0,
+      "solution": "Smart distribution valves to balance supply across zones."
+    },
+    {
+      "id": 7,
+      "name": "Uppal",
+      "lat": 17.4058,
+      "lng": 78.5591,
+      "risk": "high",
+      "gw": 33.5,
+      "zone": "East Corridor",
+      "demand_mld": 151.0,
+      "supply_mld": 119.0,
+      "solution": "AI-based leakage detection and rooftop harvesting drives."
+    },
+    {
+      "id": 8,
+      "name": "Bachupally",
+      "lat": 17.544,
+      "lng": 78.367,
+      "risk": "moderate",
+      "gw": 29.7,
+      "zone": "North-West",
+      "demand_mld": 112.0,
+      "supply_mld": 105.0,
+      "solution": "Wastewater recycling for gardens and construction use."
+    },
+    {
+      "id": 9,
+      "name": "Serilingampally",
+      "lat": 17.483,
+      "lng": 78.316,
+      "risk": "low",
+      "gw": 22.6,
+      "zone": "West Peri-Urban",
+      "demand_mld": 96.0,
+      "supply_mld": 102.0,
+      "solution": "Lake restoration and continued recharge monitoring."
+    },
+    {
+      "id": 10,
+      "name": "Shamshabad",
+      "lat": 17.2403,
+      "lng": 78.4294,
+      "risk": "low",
+      "gw": 20.4,
+      "zone": "South Peri-Urban",
+      "demand_mld": 68.0,
+      "supply_mld": 79.0,
+      "solution": "Smart irrigation to protect groundwater in peri-urban farms."
+    }
+  ],
+  "reports": [
+    {
+      "id": 2,
+      "name": "Ananya Reddy",
+      "locality": "Madhapur",
+      "category": "Borewell drying",
+      "description": "Community borewell yield dropped sharply over the past 10 days; tanker frequency doubled for 40 apartments.",
+      "image": "",
+      "status": "Under Review",
+      "created_at": "2026-12-17T09:52:44.391147+00:00"
+    },
+    {
+      "id": 1,
+      "name": "Karthik Rao",
+      "locality": "Quthbullapur",
+      "category": "Pipeline leakage",
+      "description": "Continuous water seepage near main distribution valve on Phase-2 road causing low pressure downstream.",
+      "image": "",
+      "status": "Open",
+      "created_at": "2026-12-16T14:52:44.391147+00:00"
+    }
+  ],
+  "predictions": [
+    {
+      "id": 2,
+      "locality": "Madhapur",
+      "rainfall": "deficient",
+      "groundwater": 36.0,
+      "consumption": 185.0,
+      "growth": "high",
+      "score": 77,
+      "level": "high",
+      "confidence": 100.0,
+      "created_at": "2026-12-17T15:15:17.822055+00:00"
+    },
+    {
+      "id": 1,
+      "locality": "Gachibowli",
+      "rainfall": "deficient",
+      "groundwater": 28.4,
+      "consumption": 150.0,
+      "growth": "high",
+      "score": 61,
+      "level": "high",
+      "confidence": 51.1,
+      "created_at": "2026-12-17T14:55:30.556778+00:00"
+    }
+  ],
+  "next_report_id": 4,
+  "next_prediction_id": 3
+}

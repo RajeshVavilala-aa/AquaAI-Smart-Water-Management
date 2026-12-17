@@ -1,0 +1,1 @@
+# Zero external pip dependencies required (runs on Python 3.10+ standard library).

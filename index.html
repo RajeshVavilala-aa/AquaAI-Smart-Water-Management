@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AquaAI – Full-stack AI-powered water intelligence platform for Hyderabad.">
+  <title>Smart Water Intelligence Platform | AquaAI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A7%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar"><div class="container navbar-inner">
+  <a href="index.html" class="logo" aria-label="AquaAI home"><span class="logo-mark"><i class="fa-solid fa-droplet"></i></span><span>Aqua<b>AI</b></span></a>
+  <nav aria-label="Main"><ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="monitoring.html">Map</a></li>
+    <li><a href="prediction.html">Prediction</a></li>
+    <li><a href="solutions.html">Solutions</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="reports.html">Reports</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul></nav>
+  <div class="flex" style="gap:.5rem">
+    <button class="icon-button" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="container hero-grid">
+  <div>
+    <span class="hero-eyebrow"><i class="fa-solid fa-microchip"></i> ML-Powered Urban Hydro Analytics</span>
+    <h1>Every Drop Matters. Every Prediction Saves.</h1>
+    <p>Hyderabad is growing fast, and many localities depend on falling groundwater and tanker supply. AquaAI combines spatial monitoring, a trained Random Forest risk engine, and citizen reporting to protect urban water.</p>
+    <div class="hero-actions">
+      <a class="primary-button" href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Explore Water Dashboard</a>
+      <a class="secondary-button" href="prediction.html"><i class="fa-solid fa-brain"></i> Run AI Risk Forecast</a>
+    </div>
+  </div>
+  <div class="hero-showcase">
+    <div class="hero-visual">
+      <img src="assets/images/hero-hyderabad-water.jpg" alt="Smart city water intelligence visualization for Hyderabad">
+    </div>
+    <div class="hero-panel" aria-label="Locality snapshot">
+      <h3><span><i class="fa-solid fa-location-dot"></i> Live study locality snapshot</span><span class="demo-badge live" id="apiStatusBadge">API Ready</span></h3>
+      <div class="hero-row"><span>Madhapur (34.1 m depth)</span><span class="risk-pill risk-high">High</span></div>
+      <div class="hero-row"><span>Gachibowli (28.4 m depth)</span><span class="risk-pill risk-moderate">Moderate</span></div>
+      <div class="hero-row"><span>Serilingampally (22.6 m depth)</span><span class="risk-pill risk-low">Lower</span></div>
+      <small>Illustrative Hyderabad baseline dataset served via REST API.</small>
+    </div>
+  </div>
+</div></section>
+
+<section class="stats-band"><div class="container"><div class="grid grid-4">
+  <div class="big-stat"><strong data-count="10">10</strong><span>Hyderabad study localities</span></div>
+  <div class="big-stat"><strong data-count="3">3</strong><span>High-stress priority zones</span></div>
+  <div class="big-stat"><strong data-count="45">45</strong><span>Random Forest decision trees</span></div>
+  <div class="big-stat"><strong data-count="112" data-suffix="%">112%</strong><span>Peak demand vs supply ratio</span></div>
+</div></div></section>
+
+<section class="section"><div class="container split">
+  <div>
+    <h2>Why water conservation matters</h2>
+    <p class="muted">A city's water comes from lakes, rivers, rain, and groundwater. When extraction outpaces natural recharge, borewells dry up and households face rising tanker costs.</p>
+    <ul class="check-list">
+      <li>Protects groundwater tables through dry summer months.</li>
+      <li>Lowers household water bills and tanker dependence.</li>
+      <li>Keeps urban lakes and green corridors healthy.</li>
+      <li>Prepares neighbourhoods for uneven monsoons.</li>
+    </ul>
+    <a class="secondary-button" href="calculator.html"><i class="fa-solid fa-calculator"></i> Check your household usage</a>
+  </div>
+  <div class="card gauge-demo">
+    <h3>Demand vs availability <span class="demo-badge">Hyderabad Baseline</span></h3>
+    <div class="progress" style="height:16px;margin:1.2rem 0"><div style="width:89%;background:var(--warning)"></div></div>
+    <p class="muted">Across the 10 study localities, available supply covers roughly 89% of dry-season demand before conservation measures.</p>
+    <a href="dashboard.html" style="font-weight:600">Inspect full telemetry &rarr;</a>
+  </div>
+</div></section>
+
+<section class="section section-alt" id="how-it-works"><div class="container">
+  <div class="section-head"><h2>How AquaAI works</h2><p>End-to-end intelligence from locality telemetry and citizen reports to ML forecasting.</p></div>
+  <div class="grid grid-4">
+    <div class="card step-card"><span class="step-number">1</span><h3>Collect</h3><p class="muted">Groundwater depth, rainfall, demand-supply MLD, and citizen issue reports are stored via REST API.</p></div>
+    <div class="card step-card"><span class="step-number">2</span><h3>Analyse</h3><p class="muted">Interactive charts and Leaflet maps compare demand against availability across Hyderabad zones.</p></div>
+    <div class="card step-card"><span class="step-number">3</span><h3>Predict</h3><p class="muted">A trained Random Forest ensemble scores shortage risk (0–100) with tree-consensus confidence.</p></div>
+    <div class="card step-card"><span class="step-number">4</span><h3>Act</h3><p class="muted">Targeted conservation playbooks and household calculators turn forecasts into measurable savings.</p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><h2>Featured Hyderabad localities</h2><p>Open any locality on the interactive map or jump straight to its AI risk forecast.</p></div>
+  <div class="grid grid-4">
+    <a class="card locality-card" href="monitoring.html?q=Madhapur"><div class="row"><h3>Madhapur</h3><span class="risk-pill risk-high">High stress</span></div><p class="muted">Groundwater depth: 34.1 m</p><span>View on map <i class="fa-solid fa-arrow-right"></i></span></a>
+    <a class="card locality-card" href="monitoring.html?q=Uppal"><div class="row"><h3>Uppal</h3><span class="risk-pill risk-high">High stress</span></div><p class="muted">Groundwater depth: 33.5 m</p><span>View on map <i class="fa-solid fa-arrow-right"></i></span></a>
+    <a class="card locality-card" href="monitoring.html?q=Gachibowli"><div class="row"><h3>Gachibowli</h3><span class="risk-pill risk-moderate">Moderate</span></div><p class="muted">Groundwater depth: 28.4 m</p><span>View on map <i class="fa-solid fa-arrow-right"></i></span></a>
+    <a class="card locality-card" href="monitoring.html?q=Narsingi"><div class="row"><h3>Narsingi</h3><span class="risk-pill risk-low">Lower stress</span></div><p class="muted">Groundwater depth: 21.3 m</p><span>View on map <i class="fa-solid fa-arrow-right"></i></span></a>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="container split">
+  <div class="banner-frame">
+    <img src="assets/images/water-solutions-banner.jpg" alt="Isometric urban water conservation illustration showing rainwater harvesting, lake restoration, and aquifer recharge">
+  </div>
+  <div>
+    <h2>AI-powered risk prediction &amp; conservation</h2>
+    <p class="muted">Run scenarios in the AI Water Prediction tool to see how groundwater depth, monsoon deficit, per-capita usage, and urban growth shift a locality's risk score—backed by our trained Random Forest model and persisted prediction history.</p>
+    <div class="hero-actions" style="margin-top:1.2rem">
+      <a class="primary-button" href="prediction.html"><i class="fa-solid fa-brain"></i> Analyse water risk</a>
+      <a class="secondary-button" href="solutions.html">Explore 8 solutions</a>
+    </div>
+  </div>
+</div></section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div><a href="index.html" class="logo"><span class="logo-mark"><i class="fa-solid fa-droplet"></i></span><span>Aqua<b style="color:var(--accent)">AI</b></span></a>
+      <p style="margin-top:1rem;font-size:.9rem">Full-stack water intelligence for Hyderabad with REST APIs, persistent citizen reporting, and Random Forest ML forecasting.</p></div>
+    <div><h4>Platform</h4><ul><li><a href="dashboard.html">Dashboard</a></li><li><a href="monitoring.html">Water map</a></li><li><a href="prediction.html">AI prediction</a></li></ul></div>
+    <div><h4>Take action</h4><ul><li><a href="solutions.html">Solutions</a></li><li><a href="calculator.html">Water calculator</a></li><li><a href="reports.html">Citizen reports</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="about.html">About &amp; Architecture</a></li><li><a href="index.html#how-it-works">How it works</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 AquaAI. Smart Water Intelligence Platform. Study locality metrics are illustrative baseline data.</div>
+</div></footer>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const h = await AQUA.api("/api/health");
+    const b = document.getElementById("apiStatusBadge");
+    if (b && h.model) b.textContent = `ML Live (R² ${h.model.regressor_r2})`;
+  } catch (e) {}
+});
+</script>
+</body>
+</html>

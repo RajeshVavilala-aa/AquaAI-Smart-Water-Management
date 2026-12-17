@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AquaAI – Random Forest AI Water Prediction for Hyderabad.">
+  <title>AI Water Prediction | AquaAI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A7%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+<header class="topbar">
+  <button class="icon-button" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+  <a href="index.html" class="logo" aria-label="AquaAI home"><span class="logo-mark"><i class="fa-solid fa-droplet"></i></span><span>Aqua<b>AI</b></span></a>
+  <button class="icon-button search-toggle" id="searchToggle" aria-label="Search locality" style="display:none"><i class="fa-solid fa-magnifying-glass"></i></button>
+  <form class="topbar-search" id="searchForm" role="search"><i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" id="localitySearch" list="localityOptions" placeholder="Search locality, e.g. Uppal" aria-label="Search locality"><datalist id="localityOptions"></datalist></form>
+  <div class="topbar-actions">
+    <button class="icon-button" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    <div class="dropdown-wrap">
+      <button class="icon-button" data-dropdown="notifMenu" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge-dot" id="notifBadge">3</span></button>
+      <div class="dropdown" id="notifMenu">
+        <div class="dropdown-head">Notifications <button id="markAllRead">Mark all read</button></div>
+        <div class="dropdown-item unread"><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i><div>Quthbullapur flagged high stress<small>2 hours ago</small></div></div>
+        <div class="dropdown-item unread"><i class="fa-solid fa-cloud-rain" style="color:var(--secondary)"></i><div>Rainfall below normal this month<small>Yesterday</small></div></div>
+        <div class="dropdown-item unread"><i class="fa-solid fa-clipboard-check" style="color:var(--success)"></i><div>Random Forest ML API active<small>Today</small></div></div>
+      </div>
+    </div>
+    <div class="dropdown-wrap">
+      <button class="profile-button" data-dropdown="profileMenu" aria-label="User profile"><span class="avatar">AQ</span><span class="profile-name">Planner</span><i class="fa-solid fa-chevron-down" style="font-size:.7rem"></i></button>
+      <div class="dropdown" id="profileMenu" style="width:200px">
+        <a class="dropdown-link" href="dashboard.html#settings"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a class="dropdown-link" href="reports.html"><i class="fa-solid fa-clipboard-list"></i> Citizen reports</a>
+        <a class="dropdown-link" href="index.html"><i class="fa-solid fa-house"></i> Back to home</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="dashboard-container">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i>Overview</a>
+    <a href="monitoring.html"><i class="fa-solid fa-satellite-dish"></i>Water Monitoring</a>
+    <a href="monitoring.html#map"><i class="fa-solid fa-map-location-dot"></i>Hyderabad Map</a>
+    <a href="prediction.html"><i class="fa-solid fa-brain"></i>AI Predictions</a>
+    <a href="solutions.html"><i class="fa-solid fa-lightbulb"></i>Smart Solutions</a>
+    <a href="calculator.html"><i class="fa-solid fa-calculator"></i>Water Calculator</a>
+    <a href="reports.html"><i class="fa-solid fa-clipboard-list"></i>Citizen Reports</a>
+    <a href="about.html"><i class="fa-solid fa-circle-info"></i>About &amp; ML Stack</a>
+    <a href="dashboard.html#settings"><i class="fa-solid fa-gear"></i>Settings</a>
+    <div class="sidebar-note"><i class="fa-solid fa-server"></i> Connected to live AquaAI REST API &amp; Random Forest ML engine.</div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+  <main class="main-content">
+    <div class="page-header">
+      <div><h1>AI Water Risk Prediction</h1><p>Forecast locality water stress using our trained 45-tree Random Forest ensemble.</p></div>
+      <span class="demo-badge live"><i class="fa-solid fa-brain"></i> ML Model Active</span>
+    </div>
+    <div class="notice"><i class="fa-solid fa-microchip"></i><span>Predictions are computed server-side by a trained Random Forest model (`POST /api/predict`) trained on 1,200 calibrated Hyderabad hydrological scenarios, and logged to persistent history.</span></div>
+    <div class="predict-layout">
+      <div style="display:grid;gap:1.4rem">
+        <form class="form-card" id="predictForm" novalidate>
+          <div class="form-group"><label for="predLocality">Locality</label><select id="predLocality"></select><div class="field-error">Choose a locality.</div></div>
+          <div class="form-group"><label for="predRainfall">Rainfall condition</label><select id="predRainfall"><option value="">Select condition</option><option value="deficient">Deficient (below normal)</option><option value="normal">Normal</option><option value="excess">Excess (above normal)</option></select><div class="field-error">Choose a rainfall condition.</div></div>
+          <div class="form-row">
+            <div class="form-group"><label for="predGroundwater">Groundwater depth (m)</label><input type="number" id="predGroundwater" placeholder="e.g. 30" step="0.1"><div class="field-error">Enter a depth between 5 and 60 m.</div></div>
+            <div class="form-group"><label for="predConsumption">Water use (LPCD)</label><input type="number" id="predConsumption" placeholder="e.g. 150"><div class="field-error">Enter a value between 50 and 400.</div></div>
+          </div>
+          <div class="form-group"><label for="predGrowth">Population growth category</label><select id="predGrowth"><option value="">Select category</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><div class="field-error">Choose a growth category.</div></div>
+          <div class="flex"><button type="submit" class="primary-button"><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Water Risk</button><button type="reset" class="secondary-button">Clear</button></div>
+        </form>
+        <div class="card">
+          <h3>Recent AI Predictions</h3>
+          <div id="predictionHistory"><div class="empty-state">Loading prediction history...</div></div>
+        </div>
+      </div>
+      <div class="card" id="predictResult" aria-live="polite"><div class="result-empty"><i class="fa-solid fa-droplet"></i><p>Fill in the parameters and click Analyze Water Risk to run the Random Forest model.</p></div></div>
+    </div>
+    <template id="emptyTemplate"><div class="result-empty"><i class="fa-solid fa-droplet"></i><p>Fill in the parameters and click Analyze Water Risk to run the Random Forest model.</p></div></template>
+  </main>
+</div>
+<script src="js/main.js"></script>
+<script src="js/prediction.js"></script>
+</body>
+</html>

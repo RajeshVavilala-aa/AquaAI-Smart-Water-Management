@@ -269,7 +269,7 @@ class AquaHandler(BaseHTTPRequestHandler):
         self._dispatch("DELETE")
 
 
-def run_server(host: str = "127.0.0.1", port: int | None = None):
+def run_server(host: str = "0.0.0.0", port: int | None = None):
     db.init_db()
     ml_model.load_model_bundle()
     listen_port = port or int(os.environ.get("PORT", "5050"))

@@ -1,3 +1,13 @@
+from flask import Flask, jsonify   # imports first
+
+app = Flask(__name__)              # <-- HERE, no indentation
+
+@app.route("/")                    # routes come after
+def home():
+    return jsonify({"status": "ok"})
+
+if __name__ == "__main__":         # only for local runs, Vercel ignores this
+    app.run(debug=True)
 """
 app.py – Full-stack HTTP server for AquaAI (Smart Water Intelligence Platform).
 Uses Python's ThreadingHTTPServer so it runs cleanly without native DLL dependencies,
